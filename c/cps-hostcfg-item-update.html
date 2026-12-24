@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="规则内更新 item 查看语法、参数、回显、注意事项和手册示例。">
+  <title>cps hostcfg-item-update · 参数、语法与示例 · HCS-CPS</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page command-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link is-active" href="../hot.html" aria-current="page">全部命令</a>
+      <a class="site-nav-link" href="../manual/index.html">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main command-page" id="main-content">
+  <div class="command-context">
+    <a class="back-link" href="../hot.html"><span aria-hidden="true">←</span> 全部命令</a>
+    <span class="context-position">hostcfg 配置组</span>
+  </div>
+  <article class="command-doc">
+    <header class="command-hero">
+      <div class="command-kicker"><span class="badge risk-high">高风险写操作</span><span class="kicker-dot" aria-hidden="true">·</span><span class="meta-pill commit-pill">需 <code>cps commit</code></span><span class="kicker-dot" aria-hidden="true">·</span><a class="kicker-source" href="../manual/chapter-05.html#sec-5-3">手册 §5.3</a></div>
+      <h1 class="command-title"><span class="cmd-root">cps</span> hostcfg-item-update</h1>
+      <p class="command-lead">规则内更新 item</p>
+      <div class="callout callout-danger" role="note"><svg class="callout-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.05" fill="currentColor"/></svg><div class="callout-content"><p class="callout-title">高风险写操作</p><p>高风险写操作。hostcfg 规则直接决定主机网络、磁盘分区与 LVM，错误修改可能导致节点网络中断、磁盘不可用、服务无法启动。本页语法是手册示例，字段与顺序以版本手册为准；某些操作并非 commit 就结束，还可能要按 SOP 做 UI 同步、清理旧分组、检查磁盘或重启组件。</p><p class="callout-commit"><strong>提交提示：</strong>这类变更通常需要按手册流程执行 <code>cps commit</code>；提交后等待同步并回查，必要时按文档重启组件。</p></div></div>
+    </header>
+    <div class="markdown-body command-body">
+      <h2 id="notes">补充说明</h2>
+      <p>调整存储规则中逻辑卷的大小；还可在需要时带 <code>--volumegroup &lt;VG&gt;</code>、<code>--backendtype remote</code> 等参数</p><p>修改站点规则中的仲裁项（例如解除仲裁对接时将 port 置空；重接入时按文档设回）</p><p>更新网络组里网卡项定义（如 <code>--nic name=nic0,option=xxx,dev_id=0x0</code> 这类复合值；按文档原样使用）</p>
+      
+      <h2 id="syntax">语法</h2>
+      <p class="section-hint">下面每一段都是原手册表格中的<b>示例写法</b>，不是通用参数全集；字段、顺序与可用组合以对应版本官方文档为准。</p>
+      <div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>hostcfg-item-update<span class="w"> </span>--item<span class="w"> </span>logical-volume<span class="w"> </span>--lvname<span class="w"> </span>&lt;LV_NAME&gt;<span class="w"> </span>--size<span class="w"> </span>&lt;SIZE&gt;<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>hostcfg-item-update<span class="w"> </span>--type<span class="w"> </span>site<span class="w"> </span>&lt;SITE_NAME&gt;<span class="w"> </span>--item<span class="w"> </span>arbitration<span class="w"> </span>--parameter<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="s2">""</span>
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>hostcfg-item-update<span class="w"> </span>--item<span class="w"> </span>nic<span class="w"> </span>--nic<span class="w"> </span>&lt;NIC_SPEC&gt;<span class="w"> </span>--type<span class="w"> </span>network<span class="w"> </span>&lt;GROUP&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+      
+      <h3 id="flags">语法中出现的参数</h3><p class="section-hint">这些参数出现在手册记录的语法或示例中，便于反查；参数含义和组合限制以官方帮助为准。</p><div class="flag-cloud"><code>--item</code><code>--lvname</code><code>--size</code><code>--type</code><code>--parameter</code><code>--nic</code></div>
+      <h2 id="examples">手册示例</h2>
+      <div class="manual-example"><p class="example-context"><span>摘自手册</span>5.3 规则内部 item 的增删改（写，生产上尤其谨慎）</p><div class="codehilite"><pre><span></span><code><span class="c1"># 改完 item 后都要提交</span>
+cps<span class="w"> </span>hostcfg-item-update<span class="w"> </span>--item<span class="w"> </span>logical-volume<span class="w"> </span>--lvname<span class="w"> </span>image-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--size<span class="w"> </span>&lt;SIZE&gt;<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 提交后再看规则是否变化</span>
+cps<span class="w"> </span>hostcfg-show<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div></div>
+      <h2 id="context">所在章节</h2>
+      <p>这条命令在手册中的主要出处是 <a href="../manual/chapter-05.html#sec-5-3">5.3 规则内部 item 的增删改（写，生产上尤其谨慎）</a>。完整上下文、注意事项与相邻命令请阅读<a href="../manual/chapter-05.html">第 5 章 · hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等</a>。</p>
+      <h3 id="related">相关命令</h3><div class="related-links"><a class="related-link" href="cps-hostcfg-show.html"><code>cps hostcfg-show</code><span aria-hidden="true">→</span></a><a class="related-link" href="cps-hostcfg-item-add.html"><code>cps hostcfg-item-add</code><span aria-hidden="true">→</span></a><a class="related-link" href="cps-hostcfg-item-delete.html"><code>cps hostcfg-item-delete</code><span aria-hidden="true">→</span></a><a class="related-link" href="cps-commit.html"><code>cps commit</code><span aria-hidden="true">→</span></a></div>
+    </div>
+    <nav class="command-pager" aria-label="命令翻页"><a class="cmd-pager-link prev" href="cps-hostcfg-item-delete.html"><span class="pager-direction">← 上一条</span><code>cps hostcfg-item-delete</code></a><a class="cmd-pager-link next" href="cps-hostcfg-list.html"><span class="pager-direction">下一条 →</span><code>cps hostcfg-list</code></a></nav>
+  </article>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

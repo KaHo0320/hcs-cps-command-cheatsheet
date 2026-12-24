@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="network / cluster / pod 查询、POD helper，以及 cps commit 的边界。">
+  <title>6. 网络平面、管理集群、POD 与提交命令 · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 6 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-06">6. 网络平面、管理集群、POD 与提交命令</h1>
+<details class="chapter-toc"><summary><span class="toc-summary-label">本章目录</span><span class="toc-summary-count">3 个小节</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary><ol class="chapter-toc-list"><li class="chapter-toc-item level-2"><a href="#sec-6-1">6.1 网络平面：network-list / network-update</a></li><li class="chapter-toc-item level-2"><a href="#sec-6-2">6.2 管理集群与 POD</a></li><li class="chapter-toc-item level-2"><a href="#sec-6-3">6.3 提交配置：cps commit</a></li></ol></details>
+<h2 id="sec-6-1">6.1 网络平面：<code>network-list</code> / <code>network-update</code></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps network-list</code></td>
+<td>查看所有内部网络平面：<code>name</code>、<code>segment_id</code>、<code>ip</code>、<code>ippool</code>、<code>subnet</code>、<code>gateway</code>、<code>vlan</code>、<code>host_routes</code>、<code>hostcfg</code>、<code>description</code> 等；例如查 <code>storage_data0</code> 的 IP 池、查网络平面 <code>segment_id</code>/<code>hostcfg</code></td>
+<td>只读；网络/存储替换、扩容排障第一步</td>
+</tr>
+<tr>
+<td><code>cps network-update --name &lt;PLANE_NAME&gt; --segment-id &lt;ID&gt; [--ip-pool &lt;START&gt;-&lt;END&gt;] [--hostcfg &lt;HOSTCFG_VALUE&gt;]</code></td>
+<td>更新网络平面属性：IP 池范围、hostcfg 等</td>
+<td><strong>极高风险/写</strong>；仅在官方网络/存储变更步骤中执行，随后 <code>cps commit</code></td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>network-list
+
+<span class="c1"># 修改某平面 IP 池范围（start-end 为起止 IP）</span>
+cps<span class="w"> </span>network-update<span class="w"> </span>--name<span class="w"> </span>storage_data0<span class="w"> </span>--segment-id<span class="w"> </span><span class="m">1</span><span class="w"> </span>--ip-pool<span class="w"> </span>&lt;START_IP&gt;-&lt;END_IP&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 修改某平面的 hostcfg（示例 value 来自现场规划，不要照抄）</span>
+cps<span class="w"> </span>network-update<span class="w"> </span>--segment-id<span class="w"> </span><span class="m">2</span><span class="w"> </span>--name<span class="w"> </span>tunnel_bearing<span class="w"> </span>--hostcfg<span class="w"> </span><span class="s1">'&lt;HOSTCFG_VALUE&gt;'</span>
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p><code>--hostcfg</code> 的值在不同场景可能是多个 hostcfg 名与目标网络组名的组合（例如官方文档中的 <code>'BMGW001,BMGW002,group0'</code>），必须先从 <code>network-list</code>/<code>hostcfg-list</code> 和对应版本文档确认；<code>network-update</code> 属于底层网络配置，误改可能导致底座网络不通。</p>
+</blockquote>
+<h2 id="sec-6-2">6.2 管理集群与 POD</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps cluster-list</code></td>
+<td>查看 CPS 管理的集群列表（集群名、ID、CPU 架构/主机等）</td>
+<td>只读；用于 <code>template-params-* --cluster &lt;CLUSTER_NAME&gt;</code> 前定位集群</td>
+</tr>
+<tr>
+<td><code>cps pod-list</code></td>
+<td>查看 POD zone 列表；Global zone 管理的 POD 一般是名称不是 <code>primary</code> 的 POD</td>
+<td>只读；POD 化服务的巡检/启停辅助</td>
+</tr>
+<tr>
+<td><code>cps-pod-role-get -pod &lt;POD_NAME&gt; -role &lt;ROLE_NAME&gt;</code> 或 <code>cps-pod-role-get -pod &lt;POD_NAME&gt; -component &lt;COMPONENT_NAME&gt;</code></td>
+<td>从 POD 中解析 role/component 对应的实际服务或模板名，常被 <code>cps template-instance-list --service &lt;SVC&gt; ...</code> 的命令替换引用</td>
+<td><strong>不是 <code>cps</code> 子命令</strong>，是配套 helper；按 ENS 等 POD 化服务维护指南使用</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>cluster-list
+cps<span class="w"> </span>pod-list
+
+<span class="c1"># POD 化服务示例：先用 helper 解析出组件名，再查实例</span>
+cps<span class="w"> </span>template-instance-list<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cps-pod-role-get<span class="w"> </span>-pod<span class="w"> </span>&lt;POD_NAME&gt;<span class="w"> </span>-role<span class="w"> </span>&lt;ROLE_NAME&gt;<span class="k">)</span><span class="s2">"</span>
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<h2 id="sec-6-3">6.3 提交配置：<code>cps commit</code></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps commit</code></td>
+<td>提交/下发通过 <code>update/add/del/hostcfg-*/role-*</code> 等产生的暂存配置变更；官方步骤中通常单列在每条/每组修改之后</td>
+<td><strong>写；不是重启命令</strong>。提交后要等待同步并回查，必要时按文档重启组件</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>template-params-update<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span>--parameter<span class="w"> </span>&lt;KEY&gt;<span class="o">=</span>&lt;VALUE&gt;
+cps<span class="w"> </span>commit
+cps<span class="w"> </span>template-params-show<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;KEY&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p>只读查询无需也不应随意 <code>commit</code>；<code>commit</code> 只是让配置变更生效，不负责重启、不清理失败残留、不替代变更后的业务验证。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-05.html"><span class="pager-direction">← 上一章</span><strong>hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等</strong></a><a class="chapter-pager-link next" href="chapter-07.html"><span class="pager-direction">下一章 →</span><strong>版本/软件包类命令（升级、驱动适配时才会用到）</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

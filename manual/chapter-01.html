@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="登录控制节点、导入环境变量，先记住三条铁律与占位符约定。">
+  <title>1. 使用前必读：登录、鉴权与三条铁律 · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 1 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-01">1. 使用前必读：登录、鉴权与三条铁律</h1>
+<details class="chapter-toc"><summary><span class="toc-summary-label">本章目录</span><span class="toc-summary-count">3 个小节</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary><ol class="chapter-toc-list"><li class="chapter-toc-item level-2"><a href="#sec-1-1">1.1 登录与导入环境变量</a></li><li class="chapter-toc-item level-2"><a href="#sec-1-2">1.2 三条铁律</a></li><li class="chapter-toc-item level-2"><a href="#sec-1-3">1.3 符号约定</a></li></ol></details>
+<h2 id="sec-1-1">1.1 登录与导入环境变量</h2>
+<p><code>cps</code> 命令在 <strong>FusionSphere OpenStack 控制节点</strong>（通常是控制节点/首节点，常见登录账号为 <code>fsp</code>，部分操作按文档切 <code>root</code>）上执行。HCS 默认开启鉴权，执行 CPS 或 OpenStack 命令前一般要先导入环境变量：</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>set_env
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<p>按提示选择鉴权方式（<strong>不要死记序号，各版本菜单可能不同</strong>）：</p>
+<ul>
+<li>选择 <strong>OpenStack 管理员（Keystone v3）鉴权</strong>：通常可以同时执行 <code>openstack</code> 类命令和 <code>cps</code> 命令，日常巡检/排障优先用这种。</li>
+<li>选择 <strong>CPS 鉴权</strong>：适合 FusionSphere OpenStack 部署未完成、Keystone/OpenStack 鉴权异常、只需要查底层组件状态的场景。<strong>CPS 鉴权导入后一般只能执行 CPS 命令</strong>，<code>nova list</code> 之类可能报错。CPS 鉴权默认用户名常见为 <code>cps_admin</code>，口令以现场版本对应《账户一览表》/密码管理为准。</li>
+<li>部分版本文档还提供 Keystone v2（legacy）或 <code>cloud_admin</code> 等入口，按现场提示选。</li>
+<li>若现场有“安全执行模式”要求，可按文档使用 <code>cpssafe</code> 进入受限/安全方式再执行命令；不要把口令写进脚本、命令历史或聊天记录。</li>
+</ul>
+<blockquote>
+<p>小技巧：不确定本机支持哪些子命令、参数顺序如何，先在已导入环境的控制节点执行 <code>cps --help</code>，再执行 <code>cps &lt;子命令&gt; --help</code>。本文给出的是公开文档中实际出现过的常用写法。</p>
+</blockquote>
+<h2 id="sec-1-2">1.2 三条铁律</h2>
+<ol>
+<li><strong>先读后写</strong>：先 <code>list/show</code> 查清 service、template、hostid、role、cluster，再做修改；不要凭记忆拼 UUID 或参数名。</li>
+<li><strong>改完要提交</strong>：绝大多数 <code>update/add/del</code> 属于“暂存修改”，需要再执行 <code>cps commit</code> 才会下发；提交后等待同步，并用 <code>show/list</code> 复核。只读 <code>list/show</code> 不需要 <code>commit</code>。</li>
+<li><strong>生产变更慎之又慎</strong>：<code>role-host-delete</code>、<code>host-delete</code>、<code>hostcfg-*</code>、<code>network-update</code>、<code>template-*-update</code>、<code>host-template-instance-operate --action stop/swap</code> 都可能影响现网业务。<strong>必须按对应版本的华为正式运维步骤、在变更窗口并确认备份后进行</strong>；本文只是命令速查，不是直接照抄上生产的操作授权。</li>
+</ol>
+<h2 id="sec-1-3">1.3 符号约定</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;SERVICE_NAME&gt;</code></td>
+<td>服务名，如 <code>nova</code>、<code>neutron</code>、<code>cinder</code>、<code>gaussdb</code>、<code>vpc-endpoint</code>，从 <code>cps service-list</code> / <code>cps template-list</code> 得到</td>
+</tr>
+<tr>
+<td><code>&lt;TEMPLATE_NAME&gt;</code></td>
+<td>组件模板/组件类型名，如 <code>nova-compute</code>、<code>nova-api</code>、<code>neutron-openvswitch-agent</code>，从 <code>cps template-list --service ...</code> 得到</td>
+</tr>
+<tr>
+<td><code>&lt;HOST_ID&gt;</code></td>
+<td>主机 UUID（带连字符的 36 位 ID），从 <code>cps host-list</code>、<code>cps host-show</code>、<code>cps template-instance-list</code> 的 <code>runsonhost</code> 得到；<strong>不是管理 IP，也不是主机名</strong></td>
+</tr>
+<tr>
+<td><code>&lt;CLUSTER_NAME&gt;</code></td>
+<td>CPS 管理集群名，从 <code>cps cluster-list</code> 得到，常用于网元虚拟机等集群化组件</td>
+</tr>
+<tr>
+<td><code>&lt;TYPE&gt;</code></td>
+<td>hostcfg 类型，如 <code>network</code>、<code>storage</code>、<code>kernel</code>、<code>site</code>、<code>resgrp-define</code> 等</td>
+</tr>
+<tr>
+<td><code>[...]</code></td>
+<td>可选参数，实际是否支持以本版本为准</td>
+</tr>
+<tr>
+<td><code>grep</code> 管道</td>
+<td>管道过滤回显，不是 <code>cps</code> 自身参数；命令必须写成一行或用 <code>\</code> 续行</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p>提示：文档 PDF 复制出来常见断词、弯引号（如 <code>–service</code>、<code>template- params</code>），实际输入必须是<strong>英文半角连字符</strong>和可执行参数。不同文档偶见 <code>template-params-*</code> 与 <code>template_params-*</code> 两种写法，以本机 <code>cps --help</code> 为准；本文统一写连字符形式。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><span class="chapter-pager-spacer"></span><a class="chapter-pager-link next" href="chapter-02.html"><span class="pager-direction">下一章 →</span><strong>概念地图：先分清 service / template / instance / role / host / hostcfg</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

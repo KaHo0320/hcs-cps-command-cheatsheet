@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="HCS 8.x FusionSphere OpenStack CPS 命令速查手册：登录与三条铁律、服务与组件、角色与主机、hostcfg、网络平面、高频场景、回显字段与避坑清单。">
+  <title>HCS-CPS 命令速查手册 · 完整目录</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page manual-index-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main manual-index" id="main-content">
+  <header class="manual-hero">
+    <p class="eyebrow">HCS-CPS FIELD MANUAL <span aria-hidden="true">/</span> 2026-12-17</p>
+    <h1>华为云Stack（HCS）本地化部署：OpenStack CPS 命令速查手册</h1>
+    <p class="page-lead">49 条命令、真实回显字段与高频场景，整理成一份可离线检索的现场手册。</p>
+  </header>
+  <section class="manual-intro markdown-body" aria-label="手册说明">
+    <blockquote>
+<p><strong>适用范围</strong>：华为云Stack（HCS）本地化部署场景中的 FusionSphere OpenStack 底座，主要按 HCS 8.x（8.1～8.6）公开运维/维护文档整理。不同小版本、不同服务包可能增减子命令或参数，<strong>现场以本机 <code>cps --help</code>、<code>cps &lt;子命令&gt; --help</code> 和对应版本的华为正式文档为准</strong>。</p>
+<p><strong>整理日期</strong>：2026-12-17</p>
+<p><strong>一句话理解</strong>：<code>cps</code> 是 HCS/FusionSphere OpenStack 底座的“服务部署与组件生命周期管理”后台命令行工具，不是 <code>openstack cps</code> 子命令。它管的是“底座上有哪些服务、组件部署在哪、实例活没活、配置怎么写下去”；虚机、网络、云硬盘等云资源日常操作仍用 <code>nova</code>、<code>neutron</code>、<code>cinder</code>、<code>glance</code> 等 OpenStack 命令。</p>
+</blockquote>
+  </section>
+  <section class="manual-toc" aria-labelledby="manual-toc-title">
+    <div class="manual-toc-head">
+      <h2 id="manual-toc-title">手册目录</h2>
+      <span>11 章</span>
+    </div>
+    <ol class="manual-chapter-list"><li><a class="manual-chapter" href="chapter-01.html"><span class="manual-chapter-num">01</span><span class="manual-chapter-copy"><span class="manual-chapter-title">使用前必读：登录、鉴权与三条铁律</span><span class="manual-chapter-summary">登录控制节点、导入环境变量，先记住三条铁律与占位符约定。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-02.html"><span class="manual-chapter-num">02</span><span class="manual-chapter-copy"><span class="manual-chapter-title">概念地图：先分清 service / template / instance / role / host / hostcfg</span><span class="manual-chapter-summary">先分清 service / template / instance / role / host / hostcfg，再看命令。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-03.html"><span class="manual-chapter-num">03</span><span class="manual-chapter-copy"><span class="manual-chapter-title">服务、组件、实例、配置（只读为主）</span><span class="manual-chapter-summary">查询服务、组件模板、实例与标准/扩展配置，以及对应的写操作。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-04.html"><span class="manual-chapter-num">04</span><span class="manual-chapter-copy"><span class="manual-chapter-title">角色与主机：部署关系与启停操作</span><span class="manual-chapter-summary">角色与主机的对应关系、hostid 与 MAC 映射、组件实例启停/倒换。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-05.html"><span class="manual-chapter-num">05</span><span class="manual-chapter-copy"><span class="manual-chapter-title">hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等</span><span class="manual-chapter-summary">网络组、存储规则、站点仲裁、内核参数与资源隔离组的规则及 item。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-06.html"><span class="manual-chapter-num">06</span><span class="manual-chapter-copy"><span class="manual-chapter-title">网络平面、管理集群、POD 与提交命令</span><span class="manual-chapter-summary">network / cluster / pod 查询、POD helper，以及 cps commit 的边界。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-07.html"><span class="manual-chapter-num">07</span><span class="manual-chapter-copy"><span class="manual-chapter-title">版本/软件包类命令（升级、驱动适配时才会用到）</span><span class="manual-chapter-summary">升级、驱动适配才会用到的版本与服务包命令（注意老版本差异）。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-08.html"><span class="manual-chapter-num">08</span><span class="manual-chapter-copy"><span class="manual-chapter-title">高频场景：命令怎么串起来用</span><span class="manual-chapter-summary">场景 A–D：把多条命令按官方流程串起来，不在现场临时拼命令。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-09.html"><span class="manual-chapter-num">09</span><span class="manual-chapter-copy"><span class="manual-chapter-title">回显字段怎么读</span><span class="manual-chapter-summary">回显字段怎么读：从 service 到 network 的常见列与含义。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-10.html"><span class="manual-chapter-num">10</span><span class="manual-chapter-copy"><span class="manual-chapter-title">避坑清单（强烈建议先看）</span><span class="manual-chapter-summary">十四条避坑：写操作、回显格式、字符差异、集群参数与残留状态。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li><li><a class="manual-chapter" href="chapter-11.html"><span class="manual-chapter-num">11</span><span class="manual-chapter-copy"><span class="manual-chapter-title">参考来源</span><span class="manual-chapter-summary">华为官方文档入口、社区参考说明与按字母序排列的命令索引。</span></span><span class="manual-chapter-arrow" aria-hidden="true">→</span></a></li></ol>
+  </section>
+  <aside class="manual-start-tip">
+    <span class="tip-mark" aria-hidden="true">!</span>
+    <div><strong>第一次用 CPS？</strong><span>先读<a href="chapter-01.html#chapter-01">使用前必读</a>的“三条铁律”，再看<a href="chapter-10.html#chapter-10">避坑清单</a>。任何写操作都以对应版本官方步骤和现场变更为准。</span></div>
+  </aside>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

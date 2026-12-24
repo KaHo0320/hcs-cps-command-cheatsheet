@@ -1,0 +1,6 @@
+# Keep source, generated text, and tests byte-for-byte consistent across systems.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.webp binary
+*.png binary
+*.ico binary

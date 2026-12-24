@@ -1,0 +1,469 @@
+{
+  "sourceTitle": "华为云Stack（HCS）本地化部署：OpenStack CPS 命令速查手册",
+  "sourceDate": "2026-12-17",
+  "sourceSha256": "7241bcda501ab173ab417546ef4c57a0f9ceafda012254811bd6e473e40bfc92",
+  "commands": [
+    {
+      "name": "cps cluster-list",
+      "slug": "cps-cluster-list",
+      "risk": "read",
+      "group": "network",
+      "examples": 2,
+      "sourceSection": "6.2"
+    },
+    {
+      "name": "cps commit",
+      "slug": "cps-commit",
+      "risk": "write",
+      "group": "commit",
+      "examples": 4,
+      "sourceSection": "6.3"
+    },
+    {
+      "name": "cps host-delete",
+      "slug": "cps-host-delete",
+      "risk": "critical",
+      "group": "host",
+      "examples": 0,
+      "sourceSection": "4.2"
+    },
+    {
+      "name": "cps host-list",
+      "slug": "cps-host-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 2,
+      "sourceSection": "4.2"
+    },
+    {
+      "name": "cps host-role-list",
+      "slug": "cps-host-role-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 4,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps host-show",
+      "slug": "cps-host-show",
+      "risk": "read",
+      "group": "host",
+      "examples": 3,
+      "sourceSection": "4.2"
+    },
+    {
+      "name": "cps host-template-instance-list",
+      "slug": "cps-host-template-instance-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.2"
+    },
+    {
+      "name": "cps host-template-instance-operate",
+      "slug": "cps-host-template-instance-operate",
+      "risk": "mixed",
+      "group": "host",
+      "examples": 3,
+      "sourceSection": "4.4"
+    },
+    {
+      "name": "cps host-version-list",
+      "slug": "cps-host-version-list",
+      "risk": "read",
+      "group": "version",
+      "examples": 1,
+      "sourceSection": "4.2"
+    },
+    {
+      "name": "cps hostcfg-add",
+      "slug": "cps-hostcfg-add",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 1,
+      "sourceSection": "5.2"
+    },
+    {
+      "name": "cps hostcfg-host-add",
+      "slug": "cps-hostcfg-host-add",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 1,
+      "sourceSection": "5.2"
+    },
+    {
+      "name": "cps hostcfg-host-delete",
+      "slug": "cps-hostcfg-host-delete",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 1,
+      "sourceSection": "5.2"
+    },
+    {
+      "name": "cps hostcfg-item-add",
+      "slug": "cps-hostcfg-item-add",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 0,
+      "sourceSection": "5.3"
+    },
+    {
+      "name": "cps hostcfg-item-delete",
+      "slug": "cps-hostcfg-item-delete",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 0,
+      "sourceSection": "5.3"
+    },
+    {
+      "name": "cps hostcfg-item-update",
+      "slug": "cps-hostcfg-item-update",
+      "risk": "high",
+      "group": "hostcfg",
+      "examples": 1,
+      "sourceSection": "5.3"
+    },
+    {
+      "name": "cps hostcfg-list",
+      "slug": "cps-hostcfg-list",
+      "risk": "read",
+      "group": "hostcfg",
+      "examples": 2,
+      "sourceSection": "5.1"
+    },
+    {
+      "name": "cps hostcfg-show",
+      "slug": "cps-hostcfg-show",
+      "risk": "read",
+      "group": "hostcfg",
+      "examples": 2,
+      "sourceSection": "5.1"
+    },
+    {
+      "name": "cps hostid-mac-add",
+      "slug": "cps-hostid-mac-add",
+      "risk": "write",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.3"
+    },
+    {
+      "name": "cps hostid-mac-list",
+      "slug": "cps-hostid-mac-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.3"
+    },
+    {
+      "name": "cps hostid-mac-update",
+      "slug": "cps-hostid-mac-update",
+      "risk": "write",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.3"
+    },
+    {
+      "name": "cps network-list",
+      "slug": "cps-network-list",
+      "risk": "read",
+      "group": "network",
+      "examples": 2,
+      "sourceSection": "6.1"
+    },
+    {
+      "name": "cps network-update",
+      "slug": "cps-network-update",
+      "risk": "critical",
+      "group": "network",
+      "examples": 1,
+      "sourceSection": "6.1"
+    },
+    {
+      "name": "cps package-list",
+      "slug": "cps-package-list",
+      "risk": "legacy",
+      "group": "version",
+      "examples": 0,
+      "sourceSection": "7"
+    },
+    {
+      "name": "cps pod-list",
+      "slug": "cps-pod-list",
+      "risk": "read",
+      "group": "network",
+      "examples": 1,
+      "sourceSection": "6.2"
+    },
+    {
+      "name": "cps role-add",
+      "slug": "cps-role-add",
+      "risk": "high",
+      "group": "host",
+      "examples": 0,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-host-add",
+      "slug": "cps-role-host-add",
+      "risk": "high",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-host-delete",
+      "slug": "cps-role-host-delete",
+      "risk": "high",
+      "group": "host",
+      "examples": 1,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-host-list",
+      "slug": "cps-role-host-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 2,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-list",
+      "slug": "cps-role-list",
+      "risk": "read",
+      "group": "host",
+      "examples": 0,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-show",
+      "slug": "cps-role-show",
+      "risk": "read",
+      "group": "host",
+      "examples": 0,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps role-update",
+      "slug": "cps-role-update",
+      "risk": "high",
+      "group": "host",
+      "examples": 0,
+      "sourceSection": "4.1"
+    },
+    {
+      "name": "cps service-list",
+      "slug": "cps-service-list",
+      "risk": "read",
+      "group": "service",
+      "examples": 1,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps service-package-host-set",
+      "slug": "cps-service-package-host-set",
+      "risk": "write",
+      "group": "version",
+      "examples": 1,
+      "sourceSection": "7"
+    },
+    {
+      "name": "cps service-pkg-list",
+      "slug": "cps-service-pkg-list",
+      "risk": "legacy",
+      "group": "version",
+      "examples": 0,
+      "sourceSection": "7"
+    },
+    {
+      "name": "cps service-show",
+      "slug": "cps-service-show",
+      "risk": "read",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps service-update",
+      "slug": "cps-service-update",
+      "risk": "write",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-ext-params-add",
+      "slug": "cps-template-ext-params-add",
+      "risk": "write",
+      "group": "service",
+      "examples": 1,
+      "sourceSection": "3.3"
+    },
+    {
+      "name": "cps template-ext-params-del",
+      "slug": "cps-template-ext-params-del",
+      "risk": "write",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.3"
+    },
+    {
+      "name": "cps template-ext-params-show",
+      "slug": "cps-template-ext-params-show",
+      "risk": "read",
+      "group": "service",
+      "examples": 3,
+      "sourceSection": "3.3"
+    },
+    {
+      "name": "cps template-ext-params-update",
+      "slug": "cps-template-ext-params-update",
+      "risk": "write",
+      "group": "service",
+      "examples": 1,
+      "sourceSection": "3.3"
+    },
+    {
+      "name": "cps template-instance-list",
+      "slug": "cps-template-instance-list",
+      "risk": "read",
+      "group": "service",
+      "examples": 4,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-instance-show",
+      "slug": "cps-template-instance-show",
+      "risk": "read",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-list",
+      "slug": "cps-template-list",
+      "risk": "read",
+      "group": "service",
+      "examples": 2,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-params-list",
+      "slug": "cps-template-params-list",
+      "risk": "read",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-params-show",
+      "slug": "cps-template-params-show",
+      "risk": "read",
+      "group": "service",
+      "examples": 3,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-params-update",
+      "slug": "cps-template-params-update",
+      "risk": "write",
+      "group": "service",
+      "examples": 3,
+      "sourceSection": "3.2"
+    },
+    {
+      "name": "cps template-show",
+      "slug": "cps-template-show",
+      "risk": "read",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps template-update",
+      "slug": "cps-template-update",
+      "risk": "write",
+      "group": "service",
+      "examples": 0,
+      "sourceSection": "3.1"
+    },
+    {
+      "name": "cps-pod-role-get",
+      "slug": "cps-pod-role-get",
+      "risk": "read",
+      "group": "network",
+      "examples": 1,
+      "sourceSection": "6.2"
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "使用前必读：登录、鉴权与三条铁律",
+      "file": "chapter-01.html",
+      "sections": 3
+    },
+    {
+      "number": 2,
+      "title": "概念地图：先分清 service / template / instance / role / host / hostcfg",
+      "file": "chapter-02.html",
+      "sections": 0
+    },
+    {
+      "number": 3,
+      "title": "服务、组件、实例、配置（只读为主）",
+      "file": "chapter-03.html",
+      "sections": 4
+    },
+    {
+      "number": 4,
+      "title": "角色与主机：部署关系与启停操作",
+      "file": "chapter-04.html",
+      "sections": 5
+    },
+    {
+      "number": 5,
+      "title": "hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等",
+      "file": "chapter-05.html",
+      "sections": 3
+    },
+    {
+      "number": 6,
+      "title": "网络平面、管理集群、POD 与提交命令",
+      "file": "chapter-06.html",
+      "sections": 3
+    },
+    {
+      "number": 7,
+      "title": "版本/软件包类命令（升级、驱动适配时才会用到）",
+      "file": "chapter-07.html",
+      "sections": 0
+    },
+    {
+      "number": 8,
+      "title": "高频场景：命令怎么串起来用",
+      "file": "chapter-08.html",
+      "sections": 4
+    },
+    {
+      "number": 9,
+      "title": "回显字段怎么读",
+      "file": "chapter-09.html",
+      "sections": 0
+    },
+    {
+      "number": 10,
+      "title": "避坑清单（强烈建议先看）",
+      "file": "chapter-10.html",
+      "sections": 0
+    },
+    {
+      "number": 11,
+      "title": "参考来源",
+      "file": "chapter-11.html",
+      "sections": 3
+    }
+  ],
+  "sections": 36,
+  "examples": 20
+}

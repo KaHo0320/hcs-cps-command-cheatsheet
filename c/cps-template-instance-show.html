@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="查单个组件实例详情 查看语法、参数、回显、注意事项和手册示例。">
+  <title>cps template-instance-show · 参数、语法与示例 · HCS-CPS</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page command-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link is-active" href="../hot.html" aria-current="page">全部命令</a>
+      <a class="site-nav-link" href="../manual/index.html">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main command-page" id="main-content">
+  <div class="command-context">
+    <a class="back-link" href="../hot.html"><span aria-hidden="true">←</span> 全部命令</a>
+    <span class="context-position">服务、组件与实例配置</span>
+  </div>
+  <article class="command-doc">
+    <header class="command-hero">
+      <div class="command-kicker"><span class="badge risk-read">只读</span><span class="kicker-dot" aria-hidden="true">·</span><a class="kicker-source" href="../manual/chapter-03.html#sec-3-1">手册 §3.1</a></div>
+      <h1 class="command-title"><span class="cmd-root">cps</span> template-instance-show</h1>
+      <p class="command-lead">查单个组件实例详情</p>
+      <div class="callout callout-info" role="note"><svg class="callout-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.05" fill="currentColor"/></svg><div class="callout-content"><p class="callout-title">使用提示</p><p>这是 list 的单实例版本，低频使用；完整位置参数以本机 cps template-instance-show --help 为准。</p></div></div>
+    </header>
+    <div class="markdown-body command-body">
+      <h2 id="notes">补充说明</h2>
+      <p>查看单个模板实例的详细信息（<code>list</code> 的单实例版本）</p>
+      <div class="manual-notes"><p class="manual-notes-label">手册备注</p><ul><li>只读；低频，完整位置参数以本机 <code>--help</code> 为准</li></ul></div>
+      <h2 id="syntax">语法</h2>
+      
+      <div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>template-instance-show<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span>...
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+      <p class="section-hint">原手册用 <code>...</code> 省略了部分参数。完整的位置参数与可选参数，以本机 <code>cps template-instance-show --help</code> 和对应版本文档为准。</p>
+      <h3 id="flags">语法中出现的参数</h3><p class="section-hint">这些参数出现在手册记录的语法或示例中，便于反查；参数含义和组合限制以官方帮助为准。</p><div class="flag-cloud"><code>--service</code></div>
+      <h2 id="examples">手册示例</h2>
+      <p class="section-hint empty-examples">原手册没有为这条命令单列代码示例。可先看上面的语法写法，或到所在章节查看相邻命令与注意事项。</p>
+      <h2 id="context">所在章节</h2>
+      <p>这条命令在手册中的主要出处是 <a href="../manual/chapter-03.html#sec-3-1">3.1 查服务、组件模板、实例、配置</a>。完整上下文、注意事项与相邻命令请阅读<a href="../manual/chapter-03.html">第 3 章 · 服务、组件、实例、配置（只读为主）</a>。</p>
+      <h3 id="related">相关命令</h3><div class="related-links"><a class="related-link" href="cps-template-instance-list.html"><code>cps template-instance-list</code><span aria-hidden="true">→</span></a><a class="related-link" href="cps-host-template-instance-list.html"><code>cps host-template-instance-list</code><span aria-hidden="true">→</span></a></div>
+    </div>
+    <nav class="command-pager" aria-label="命令翻页"><a class="cmd-pager-link prev" href="cps-template-instance-list.html"><span class="pager-direction">← 上一条</span><code>cps template-instance-list</code></a><a class="cmd-pager-link next" href="cps-template-list.html"><span class="pager-direction">下一条 →</span><code>cps template-list</code></a></nav>
+  </article>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

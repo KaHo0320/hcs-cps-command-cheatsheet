@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+_build_deps/
+.pnpm-store/
+_node_test/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

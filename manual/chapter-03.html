@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="查询服务、组件模板、实例与标准/扩展配置，以及对应的写操作。">
+  <title>3. 服务、组件、实例、配置（只读为主） · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 3 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-03">3. 服务、组件、实例、配置（只读为主）</h1>
+<details class="chapter-toc"><summary><span class="toc-summary-label">本章目录</span><span class="toc-summary-count">4 个小节</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary><ol class="chapter-toc-list"><li class="chapter-toc-item level-2"><a href="#sec-3-1">3.1 查服务、组件模板、实例、配置</a></li><li class="chapter-toc-item level-3"><a href="#example-grep">常用回显过滤示例</a></li><li class="chapter-toc-item level-2"><a href="#sec-3-2">3.2 改标准配置项（写操作）</a></li><li class="chapter-toc-item level-2"><a href="#sec-3-3">3.3 改扩展配置项（写操作）</a></li></ol></details>
+<h2 id="sec-3-1">3.1 查服务、组件模板、实例、配置</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps service-list</code></td>
+<td>列出所有 service 的名称和功能描述，是定位服务的起点</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps service-show &lt;SERVICE_NAME&gt;</code></td>
+<td>查看某个 service 的详细信息及其包含的组件列表</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps service-update ...</code></td>
+<td>更新 service 信息/定义</td>
+<td>写，低频且不能自创参数；只在正式指导要求时用</td>
+</tr>
+<tr>
+<td><code>cps template-list [--service &lt;SERVICE_NAME&gt;]</code></td>
+<td>列出组件模板。不带 <code>--service</code> 查全部；带 <code>--service</code> 只查该服务下的组件。常见回显列：service、template/组件名、说明</td>
+<td>只读；最常用命令之一</td>
+</tr>
+<tr>
+<td><code>cps template-show --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt;</code></td>
+<td>查看某个组件模板的详细信息：包名 <code>pkgname</code>、实例个数 <code>insnum</code>、主节点数 <code>masternum</code>、主备模式 <code>hamode</code>、组件类型 <code>componenttype</code> 等</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps template-update ...</code></td>
+<td>更新组件/模板信息</td>
+<td>写，低频；不是改参数的首选，改参数用 <code>template-params-update</code></td>
+</tr>
+<tr>
+<td><code>cps template-instance-list --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt;</code></td>
+<td>列出该服务该组件生成的所有实例，以及实例部署状态、所在主机 <code>runsonhost</code>、<code>omip</code> 等</td>
+<td>只读；巡检/排障核心命令</td>
+</tr>
+<tr>
+<td><code>cps template-instance-show --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; ...</code></td>
+<td>查看单个模板实例的详细信息（<code>list</code> 的单实例版本）</td>
+<td>只读；低频，完整位置参数以本机 <code>--help</code> 为准</td>
+</tr>
+<tr>
+<td><code>cps template-params-list --service &lt;SERVICE_NAME&gt; [&lt;TEMPLATE_NAME&gt;]</code></td>
+<td>列出某个服务/组件可查询的配置项列表（部分文档/版本列为 <code>list</code>）</td>
+<td>只读；与 <code>show</code> 类似但输出形式可能不同</td>
+</tr>
+<tr>
+<td><code>cps template-params-show --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;]</code></td>
+<td>查看该服务该组件（或某管理集群内）的配置键值；不同组件配置项各不相同，没有统一全集</td>
+<td>只读；修改前先 <code>show</code> 记录原值</td>
+</tr>
+<tr>
+<td><code>cps template-ext-params-show --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;]</code></td>
+<td>查看“扩展配置项”，回显多为 <code>Property / Value</code> 表</td>
+<td>只读；网络组件常用</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-list [--type &lt;TYPE&gt;]</code></td>
+<td>查看主机配置规则组列表（type、name、hosts、metadata）</td>
+<td>只读；详见第 5 节</td>
+</tr>
+<tr>
+<td><code>cps cluster-list</code></td>
+<td>查看 CPS 管理集群列表</td>
+<td>只读；详见第 6 节</td>
+</tr>
+<tr>
+<td><code>cps network-list</code></td>
+<td>查看所有网络平面、segment_id、IP 池、VLAN、hostcfg 等</td>
+<td>只读；详见第 6 节</td>
+</tr>
+<tr>
+<td><code>cps pod-list</code></td>
+<td>查看 POD zone 列表</td>
+<td>只读；详见第 6 节</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="example-grep">常用回显过滤示例</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 找提供 gaussdb 的服务/组件</span>
+cps<span class="w"> </span>template-list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>gaussdb
+
+<span class="c1"># 看 nova 服务下有哪些组件</span>
+cps<span class="w"> </span>template-list<span class="w"> </span>--service<span class="w"> </span>nova
+
+<span class="c1"># 看 cinder-backup 各实例的状态与所在主机</span>
+cps<span class="w"> </span>template-instance-list<span class="w"> </span>--service<span class="w"> </span>cinder<span class="w"> </span>cinder-backup-kvm001
+
+<span class="c1"># 查 nova-compute 实例，只看 runsonhost 所在主机</span>
+cps<span class="w"> </span>template-instance-list<span class="w"> </span>--service<span class="w"> </span>nova<span class="w"> </span>nova-compute<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;HOST_ID&gt;
+
+<span class="c1"># 看某组件的配置，只过滤关注的配置项</span>
+cps<span class="w"> </span>template-params-show<span class="w"> </span>--service<span class="w"> </span>nova<span class="w"> </span>nova-compute<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>&lt;KEYWORD&gt;
+
+<span class="c1"># 看扩展配置，回显是 Property/Value 形式</span>
+cps<span class="w"> </span>template-ext-params-show<span class="w"> </span>--service<span class="w"> </span>neutron<span class="w"> </span>neutron-openvswitch-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>&lt;KEYWORD&gt;
+
+<span class="c1"># 查带集群的网元组件配置（网元虚拟机常用）</span>
+cps<span class="w"> </span>template-params-show<span class="w"> </span>--service<span class="w"> </span>vpc-endpoint<span class="w"> </span>vpc-endpoint-dataplane<span class="w"> </span>--cluster<span class="w"> </span>&lt;CLUSTER_NAME&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<h2 id="sec-3-2">3.2 改标准配置项（写操作）</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 示例：修改某个组件的普通配置项</span>
+cps<span class="w"> </span>template-params-update<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--parameter<span class="w"> </span>&lt;KEY&gt;<span class="o">=</span>&lt;VALUE&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 带管理集群的示例</span>
+cps<span class="w"> </span>template-params-update<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cluster<span class="w"> </span>&lt;CLUSTER_NAME&gt;<span class="w"> </span>--parameter<span class="w"> </span>&lt;KEY&gt;<span class="o">=</span>&lt;VALUE&gt;
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps template-params-update --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;] --parameter &lt;KEY&gt;=&lt;VALUE&gt;</code></td>
+<td>更新指定组件的一个/多个配置项；成功后通常返回空，需要 <code>commit</code></td>
+<td>写；必须确认 KEY 拼写、旧值、适用版本</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>实操提醒</strong></p>
+<ul>
+<li>新值含空格、引号、JSON、通配符时，整段用单引号包住，例如 <code>--parameter sso_ip_port='{"domain_name":"...","port":"..."}'</code>；以文档示例为准。</li>
+<li>多个参数连续传、重复 <code>--parameter</code>，各版本/子命令支持方式不完全一致，建议一次改一个键值、改完 <code>show</code> 确认。</li>
+<li>有些参数仅 <code>show</code> 能看到但改后不生效，原因是该参数属于扩展配置、或还需要重启组件/下发配置。先看文档，不要盲目改。</li>
+<li><code>template-params-show</code> 回显含加密值/口令字段时不要外传截图。</li>
+</ul>
+<h2 id="sec-3-3">3.3 改扩展配置项（写操作）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps template-ext-params-show --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;]</code></td>
+<td>查扩展配置项</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps template-ext-params-add --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;] --parameter &lt;EXT_KEY&gt;=&lt;VALUE&gt;</code></td>
+<td>新增一个原本不存在的扩展配置项</td>
+<td>写 + commit</td>
+</tr>
+<tr>
+<td><code>cps template-ext-params-update --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;] --parameter &lt;EXT_KEY&gt;=&lt;VALUE&gt;</code></td>
+<td>修改已存在的扩展配置项</td>
+<td>写 + commit</td>
+</tr>
+<tr>
+<td><code>cps template-ext-params-del --service &lt;SERVICE_NAME&gt; &lt;TEMPLATE_NAME&gt; [--cluster &lt;CLUSTER_NAME&gt;] --parameter &lt;EXT_KEY&gt;</code></td>
+<td>删除一个扩展配置项（注意 <code>del</code> 后不带 <code>=VALUE</code>）</td>
+<td>写 + commit；可能影响功能，慎用</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code><span class="c1"># 典型顺序：先看，确认没有再加；新增后提交，再复核</span>
+cps<span class="w"> </span>template-ext-params-show<span class="w"> </span>--service<span class="w"> </span>neutron<span class="w"> </span>neutron-openvswitch-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>&lt;KEYWORD&gt;
+cps<span class="w"> </span>template-ext-params-add<span class="w"> </span>--service<span class="w"> </span>neutron<span class="w"> </span>neutron-openvswitch-agent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--parameter<span class="w"> </span>&lt;EXT_KEY&gt;<span class="o">=</span>&lt;VALUE&gt;
+cps<span class="w"> </span>commit
+cps<span class="w"> </span>template-ext-params-show<span class="w"> </span>--service<span class="w"> </span>neutron<span class="w"> </span>neutron-openvswitch-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>&lt;KEYWORD&gt;
+
+<span class="c1"># 已存在再更新</span>
+cps<span class="w"> </span>template-ext-params-update<span class="w"> </span>--service<span class="w"> </span>neutron<span class="w"> </span>neutron-openvswitch-agent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--parameter<span class="w"> </span>&lt;EXT_KEY&gt;<span class="o">=</span>&lt;VALUE&gt;
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p>常见取舍：<code>template-ext-params-add</code> 报“已存在”就用 <code>update</code>；<code>update</code> 报不存在就说明是扩展键，先按官方文档确认是否允许 <code>add</code>，不要反复 sudo 重试。以 <code>show</code> 回显和官方步骤为准。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-02.html"><span class="pager-direction">← 上一章</span><strong>概念地图：先分清 service / template / instance / role / host / hostcfg</strong></a><a class="chapter-pager-link next" href="chapter-04.html"><span class="pager-direction">下一章 →</span><strong>角色与主机：部署关系与启停操作</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

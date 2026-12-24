@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="先分清 service / template / instance / role / host / hostcfg，再看命令。">
+  <title>2. 概念地图：先分清 service / template / instance / role / host / hostcfg · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 2 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-02">2. 概念地图：先分清 service / template / instance / role / host / hostcfg</h1>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>看懂它需要的命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>service（服务）</strong></td>
+<td><code>cps service-list</code>、<code>cps service-show</code></td>
+<td>顶层服务分组，如 nova、neutron、cinder、glance、keystone、cps 等。一个 service 下包含多个组件模板</td>
+</tr>
+<tr>
+<td><strong>template（组件模板/组件类型）</strong></td>
+<td><code>cps template-list</code>、<code>cps template-show</code></td>
+<td>一类可部署组件的定义，如 <code>nova-compute</code>、<code>nova-api</code>。描述里常带包名 <code>pkgname</code>、实例数 <code>insnum</code>、主节点数 <code>masternum</code>、主备模式 <code>hamode</code>、组件类型 <code>componenttype</code></td>
+</tr>
+<tr>
+<td><strong>template instance（组件实例）</strong></td>
+<td><code>cps template-instance-list</code>、<code>cps template-instance-show</code></td>
+<td>某个组件模板在主机上真正部署出来的实例。<code>runsonhost</code> 是主机 UUID，<code>status</code> 看 active/standby/fault 等</td>
+</tr>
+<tr>
+<td><strong>template params（标准配置项）</strong></td>
+<td><code>cps template-params-show/list/update</code></td>
+<td>某个 service 的某个 template（或某集群）下的配置键值，例如 <code>nova-compute</code> 的某些开关</td>
+</tr>
+<tr>
+<td><strong>ext params（扩展配置项）</strong></td>
+<td><code>cps template-ext-params-show/add/update/del</code></td>
+<td>在标准模板配置之外扩展出来的键值，常见于网络/插件类组件；不少场景要先 <code>add</code> 才能 <code>update</code></td>
+</tr>
+<tr>
+<td><strong>host（主机）</strong></td>
+<td><code>cps host-list</code>、<code>cps host-show</code></td>
+<td>CPS 管理的主机，含物理机/部分管理虚拟机。字段有 <code>id</code>、<code>roles</code>、<code>status</code>、<code>manageip</code> 等</td>
+</tr>
+<tr>
+<td><strong>role（角色）</strong></td>
+<td><code>cps role-list/show</code>、<code>cps role-host-list</code>、<code>cps host-role-list</code></td>
+<td>一组组件模板的部署集合。<code>role-host-add</code> 是把角色装到主机；<code>role-add</code> 是新增一个角色定义，<strong>两者不是一回事</strong></td>
+</tr>
+<tr>
+<td><strong>hostcfg（主机配置规则/分组）</strong></td>
+<td><code>cps hostcfg-list/show</code></td>
+<td>按 <code>type</code> 分组的规则：<code>network</code> 网络组、<code>storage</code> 存储/磁盘分区规则、<code>kernel</code> 内核参数组、<code>site</code> 站点/仲裁规则、<code>resgrp-define</code> 资源隔离组等。它是“配置归组”，不是实时运行状态</td>
+</tr>
+<tr>
+<td><strong>network plane（网络平面）</strong></td>
+<td><code>cps network-list</code></td>
+<td>底座内部网络平面定义，如 <code>storage_data0</code>、<code>tunnel_bearing</code>，关注 <code>segment_id</code>、<code>ippool</code>、<code>subnet</code>、<code>gateway</code>、<code>vlan</code>、<code>hostcfg</code></td>
+</tr>
+<tr>
+<td><strong>cluster（管理集群）</strong></td>
+<td><code>cps cluster-list</code></td>
+<td>CPS 里多实例/网元虚拟机的管理集群；查某些 <code>template-params-*</code> 时用 <code>--cluster</code> 定位</td>
+</tr>
+<tr>
+<td><strong>POD zone</strong></td>
+<td><code>cps pod-list</code></td>
+<td>云原生/POD 化底座服务的 POD 区域；Global zone 管理的非 primary POD 等场景会用到</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p><strong>最容易混淆的点</strong>
+- <code>service</code> 是分组名，<code>template</code> 是组件名，<code>--service</code> 后面先跟 service，再跟 template，例：<code>cps template-params-show --service nova nova-compute</code>。
+- 改一个组件的“下发参数”用 <code>template-params-update</code> / <code>template-ext-params-update</code>；启停/切换实例用 <code>host-template-instance-operate</code>；主机/角色增删用 <code>role-*</code> / <code>hostcfg-*</code>，三套不要混。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-01.html"><span class="pager-direction">← 上一章</span><strong>使用前必读：登录、鉴权与三条铁律</strong></a><a class="chapter-pager-link next" href="chapter-03.html"><span class="pager-direction">下一章 →</span><strong>服务、组件、实例、配置（只读为主）</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="回显字段怎么读：从 service 到 network 的常见列与含义。">
+  <title>9. 回显字段怎么读 · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 9 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-09">9. 回显字段怎么读</h1>
+<p>不同 HCS 小版本列名可能略有差别，常见字段如下：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>常见列</th>
+<th>怎么理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps service-list</code></td>
+<td>服务名、描述/功能</td>
+<td>用来找 service 名</td>
+</tr>
+<tr>
+<td><code>cps template-list</code></td>
+<td>第 1 列 service、第 2 列 template/组件名、后面是说明</td>
+<td>第 1 列给 <code>--service</code>，第 2 列给组件位置参数</td>
+</tr>
+<tr>
+<td><code>cps template-show</code></td>
+<td><code>pkgname</code>、<code>insnum</code>、<code>masternum</code>、<code>hamode</code>、<code>componenttype</code> 等键值</td>
+<td>看包名、实例数、主节点数、主备模式、类型</td>
+</tr>
+<tr>
+<td><code>cps template-instance-list</code></td>
+<td><code>instanceid</code>、<code>componenttype</code>、<code>status</code>、<code>runsonhost</code>、<code>omip</code></td>
+<td><code>instanceid</code> 是实例序号；<code>runsonhost</code> 是主机 UUID；<code>omip</code> 是实例 OM IP（若有）</td>
+</tr>
+<tr>
+<td><code>cps template-params-show</code></td>
+<td>配置键值（Key/Value 或属性/值表）</td>
+<td>重点是 KEY 原名与原值；<code>grep</code> 时注意大小写</td>
+</tr>
+<tr>
+<td><code>cps template-ext-params-show</code></td>
+<td><code>Property</code> / <code>Value</code></td>
+<td>扩展配置，与普通模板配置分开</td>
+</tr>
+<tr>
+<td><code>cps host-list</code></td>
+<td><code>id</code>、<code>boardtype</code>、<code>roles</code>、<code>status</code>、<code>manageip</code>、<code>omip</code></td>
+<td><code>id</code> 用于后续 <code>--host</code>/<code>host-show</code>；<code>roles</code> 看角色概览；<code>manageip</code> 是管理面 IP</td>
+</tr>
+<tr>
+<td><code>cps host-show</code></td>
+<td>主机元数据加网络/角色/存储明细</td>
+<td>查 <code>storage_data0</code> 等平面时用 <code>grep -A</code> 带上下文</td>
+</tr>
+<tr>
+<td><code>cps role-list</code></td>
+<td>role 名、包含模板、描述等</td>
+<td>找 role 名给 <code>role-show</code>/<code>role-host-list</code>/<code>role-host-add</code></td>
+</tr>
+<tr>
+<td><code>cps role-host-list</code></td>
+<td><code>role</code>、<code>hostid</code></td>
+<td>某角色部署在哪些主机</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-list</code></td>
+<td><code>type</code>、<code>name</code>、<code>hosts</code>、<code>metadata</code></td>
+<td>找规则名与主机归属；<code>hosts</code> 列可能有多 hostid</td>
+</tr>
+<tr>
+<td><code>cps network-list</code></td>
+<td><code>name</code>、<code>segment_id</code>、<code>ip</code>、<code>ippool</code>、<code>subnet</code>、<code>gateway</code>、<code>vlan</code>、<code>host_routes</code>、<code>hostcfg</code>、<code>description</code></td>
+<td><code>segment_id</code>/<code>hostcfg</code> 常被其他配置引用，先查后改</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p>判断实例健康时，不要只看 <code>template-instance-list</code> 的 <code>status</code>；结合 <code>host-list</code> 主机状态、组件日志（如 <code>/var/log/fusionsphere/...</code>）以及官方巡检/告警处理步骤综合判断。刚执行完启停后状态会短暂变化，等待 1 分钟左右再复核。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-08.html"><span class="pager-direction">← 上一章</span><strong>高频场景：命令怎么串起来用</strong></a><a class="chapter-pager-link next" href="chapter-10.html"><span class="pager-direction">下一章 →</span><strong>避坑清单（强烈建议先看）</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

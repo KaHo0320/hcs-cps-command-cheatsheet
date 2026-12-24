@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="网络组、存储规则、站点仲裁、内核参数与资源隔离组的规则及 item。">
+  <title>5. hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等 · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 5 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-05">5. hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等</h1>
+<details class="chapter-toc"><summary><span class="toc-summary-label">本章目录</span><span class="toc-summary-count">3 个小节</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary><ol class="chapter-toc-list"><li class="chapter-toc-item level-2"><a href="#sec-5-1">5.1 只读查询</a></li><li class="chapter-toc-item level-2"><a href="#sec-5-2">5.2 规则组和主机归属的增删（写）</a></li><li class="chapter-toc-item level-2"><a href="#sec-5-3">5.3 规则内部 item 的增删改（写，生产上尤其谨慎）</a></li></ol></details>
+<p><code>hostcfg</code> 是 HCS 部署层对主机的配置归组/规则，<strong>与 OpenStack 的 host aggregate（主机组）不是同一个概念</strong>。常见 <code>--type</code>：</p>
+<ul>
+<li><code>network</code>：网络分组（网卡/网络平面映射、网元或计算节点网络配置）</li>
+<li><code>storage</code>：存储/磁盘分组（磁盘分区、LVM、逻辑卷大小等）</li>
+<li><code>kernel</code>：内核参数分组</li>
+<li><code>site</code>：站点/双活/仲裁相关规则</li>
+<li><code>resgrp-define</code>：资源隔离组定义（如控制/计算、网元部署隔离）</li>
+</ul>
+<h2 id="sec-5-1">5.1 只读查询</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps hostcfg-list [--type &lt;TYPE&gt;]</code></td>
+<td>列出配置组/规则。常见列：<code>type</code>、<code>name</code>、<code>hosts</code>、<code>metadata</code></td>
+<td>不带 type 查全部</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-show --type &lt;TYPE&gt; &lt;NAME&gt;</code></td>
+<td>查看某条规则的详细内容（含具体 items）</td>
+<td>修改前后务必对比</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>hostcfg-list
+cps<span class="w"> </span>hostcfg-list<span class="w"> </span>--type<span class="w"> </span>storage
+cps<span class="w"> </span>hostcfg-list<span class="w"> </span>--type<span class="w"> </span>network<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;HOST_ID&gt;
+cps<span class="w"> </span>hostcfg-list<span class="w"> </span>--type<span class="w"> </span>site
+cps<span class="w"> </span>hostcfg-show<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+cps<span class="w"> </span>hostcfg-show<span class="w"> </span>--type<span class="w"> </span>network<span class="w"> </span>&lt;GROUP_NAME&gt;
+cps<span class="w"> </span>hostcfg-show<span class="w"> </span>--type<span class="w"> </span>site<span class="w"> </span>&lt;SITE_RULE_NAME&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<h2 id="sec-5-2">5.2 规则组和主机归属的增删（写）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps hostcfg-add --type &lt;TYPE&gt; &lt;NEW_NAME&gt; [--copy-from &lt;EXISTING_NAME&gt;]</code></td>
+<td>新增一条 hostcfg 规则/分组；常从现有规则复制（如磁盘规则），也可新建空规则后用 item 逐步配置</td>
+<td><strong>写/高风险</strong>；名称唯一，命名前缀等按官方要求（如某些存储规则要求 <code>compute_group*</code>/<code>control_group*</code> 或 <code>control_</code> 开头）</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-host-add --host hostid=&lt;HOST_ID&gt;[,&lt;HOST_ID&gt;...] --type &lt;TYPE&gt; &lt;NAME&gt;</code></td>
+<td>把一台或多台主机加入某个配置组/应用某条规则；多个 hostid 用英文逗号分隔</td>
+<td><strong>写/高风险</strong>；典型用于新主机入网组、存储组</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-host-delete --host hostid=&lt;HOST_ID&gt; --type &lt;TYPE&gt; &lt;NAME&gt;</code></td>
+<td>把主机从某条配置规则/分组中移除</td>
+<td><strong>写/高风险</strong>；主机替换、误接入清理等按官方步骤用</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code><span class="c1"># 新增存储规则（从已有规则复制），命名要求以版本文档为准</span>
+cps<span class="w"> </span>hostcfg-add<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;NEW_STORAGE_RULE&gt;<span class="w"> </span>--copy-from<span class="w"> </span>&lt;EXISTING_RULE&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 新主机/新角色主机加入配置组（多个 hostid 逗号分隔）</span>
+cps<span class="w"> </span>hostcfg-host-add<span class="w"> </span>--host<span class="w"> </span><span class="nv">hostid</span><span class="o">=</span>&lt;HOST_ID1&gt;,&lt;HOST_ID2&gt;<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;STORAGE_RULE&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 从网络组/存储组解绑某主机</span>
+cps<span class="w"> </span>hostcfg-host-delete<span class="w"> </span>--host<span class="w"> </span><span class="nv">hostid</span><span class="o">=</span>&lt;HOST_ID&gt;<span class="w"> </span>--type<span class="w"> </span>network<span class="w"> </span>&lt;NETWORK_GROUP&gt;
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<h2 id="sec-5-3">5.3 规则内部 item 的增删改（写，生产上尤其谨慎）</h2>
+<p>hostcfg 的 <code>--item</code> 类型很多（<code>nic</code>、<code>lvm-vg</code>、<code>logical-volume</code>、<code>sysintfnwmapping</code>、<code>arbitration</code> 等），参数随 item 不同。下面只列公开 HCS 文档中出现过的真实用法，<strong>实际字段/顺序/可用组合以版本手册为准</strong>。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令（示例）</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps hostcfg-item-add --item lvm-vg --partition-name &lt;PARTITION&gt; --volumegroup fsp_&lt;VG&gt; --type storage &lt;HOSTCFG_NAME&gt;</code></td>
+<td>在存储规则中把物理分区加入 LVM 卷组（卷组名通常要求 <code>fsp_</code> 前缀）</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-add --type network &lt;GROUP&gt; --item sysintfnwmapping --network-name &lt;PLANE&gt; --segment-id &lt;ID&gt; --interface &lt;NIC&gt;</code></td>
+<td>在网络组中新增内部网络平面到接口/segment 的映射（例如 <code>tunnel_bearing</code>、<code>trunk1</code>）</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-update --item logical-volume --lvname &lt;LV_NAME&gt; --size &lt;SIZE&gt; --type storage &lt;HOSTCFG_NAME&gt;</code></td>
+<td>调整存储规则中逻辑卷的大小；还可在需要时带 <code>--volumegroup &lt;VG&gt;</code>、<code>--backendtype remote</code> 等参数</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-update --type site &lt;SITE_NAME&gt; --item arbitration --parameter port=""</code></td>
+<td>修改站点规则中的仲裁项（例如解除仲裁对接时将 port 置空；重接入时按文档设回）</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-update --item nic --nic &lt;NIC_SPEC&gt; --type network &lt;GROUP&gt;</code></td>
+<td>更新网络组里网卡项定义（如 <code>--nic name=nic0,option=xxx,dev_id=0x0</code> 这类复合值；按文档原样使用）</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-delete --item nic --nic-name &lt;NIC_NAME&gt; --type network &lt;GROUP&gt;</code></td>
+<td>从网络组删除一个网卡项</td>
+</tr>
+<tr>
+<td><code>cps hostcfg-item-delete --item logical-volume --lvname &lt;LV_NAME&gt; --type storage &lt;HOSTCFG_NAME&gt;</code></td>
+<td>从存储规则删除一个逻辑卷项</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code><span class="c1"># 改完 item 后都要提交</span>
+cps<span class="w"> </span>hostcfg-item-update<span class="w"> </span>--item<span class="w"> </span>logical-volume<span class="w"> </span>--lvname<span class="w"> </span>image-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--size<span class="w"> </span>&lt;SIZE&gt;<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 提交后再看规则是否变化</span>
+cps<span class="w"> </span>hostcfg-show<span class="w"> </span>--type<span class="w"> </span>storage<span class="w"> </span>&lt;HOSTCFG_NAME&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p><strong>hostcfg 的红线</strong>
+- 这些规则直接决定主机网络/磁盘分区/LVM，错误修改可能导致节点网络中断、磁盘不可用、服务无法启动。<strong>只按对应的扩容、替换、故障恢复、仲裁重对接等正式流程执行</strong>。
+- 某些磁盘/网络分组操作不是“commit 就结束”：还可能要求在 FusionSphere OpenStack 安装部署 Web 界面同步或清理旧分组、检查 <code>df -h</code>、重启对应 client 组件等，必须照完整SOP。
+- 不确定规则名/字段时，先 <code>hostcfg-list</code> <code>hostcfg-show</code> 备份回显，再操作；不要把示例里的占位符原样粘贴。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-04.html"><span class="pager-direction">← 上一章</span><strong>角色与主机：部署关系与启停操作</strong></a><a class="chapter-pager-link next" href="chapter-06.html"><span class="pager-direction">下一章 →</span><strong>网络平面、管理集群、POD 与提交命令</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

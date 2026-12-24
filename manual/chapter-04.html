@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="角色与主机的对应关系、hostid 与 MAC 映射、组件实例启停/倒换。">
+  <title>4. 角色与主机：部署关系与启停操作 · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 4 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-04">4. 角色与主机：部署关系与启停操作</h1>
+<details class="chapter-toc"><summary><span class="toc-summary-label">本章目录</span><span class="toc-summary-count">5 个小节</span><span class="toc-chevron" aria-hidden="true">⌄</span></summary><ol class="chapter-toc-list"><li class="chapter-toc-item level-2"><a href="#sec-4-1">4.1 角色相关：role / role-host / host-role</a></li><li class="chapter-toc-item level-3"><a href="#role-deploy">部署/去部署角色的典型写法</a></li><li class="chapter-toc-item level-2"><a href="#sec-4-2">4.2 主机查询</a></li><li class="chapter-toc-item level-2"><a href="#sec-4-3">4.3 hostid 与 MAC 映射（主机掉电重启/改名后网络异常的专用修复）</a></li><li class="chapter-toc-item level-2"><a href="#sec-4-4">4.4 组件实例启停/切换/实时状态操作</a></li></ol></details>
+<h2 id="sec-4-1">4.1 角色相关：role / role-host / host-role</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps role-list</code></td>
+<td>列出系统中所有角色（role）</td>
+<td>只读；可配合 <code>grep</code> 定位</td>
+</tr>
+<tr>
+<td><code>cps role-show &lt;ROLE_NAME&gt;</code></td>
+<td>查看指定角色的详细信息，重点是该角色包含哪些组件模板</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps role-host-list &lt;ROLE_NAME&gt;</code></td>
+<td>查询该角色部署在哪些主机上，回显主要看 <code>hostid</code></td>
+<td>只读；角色 → 主机</td>
+</tr>
+<tr>
+<td><code>cps host-role-list &lt;HOST_ID&gt;</code></td>
+<td>查询指定主机上部署了哪些角色</td>
+<td>只读；主机 → 角色；官方排障常用</td>
+</tr>
+<tr>
+<td><code>cps role-host-add --host &lt;HOST_ID&gt; &lt;ROLE_NAME&gt;</code></td>
+<td>把某个已有角色部署到指定主机上；也可用 <code>--excepthost</code> 表示“除这些主机外的其他主机”</td>
+<td><strong>写/高风险</strong>；官方示例中一次部署一个角色，多个角色逐条执行后 <code>cps commit</code></td>
+</tr>
+<tr>
+<td><code>cps role-host-delete --host &lt;HOST_ID&gt; &lt;ROLE_NAME&gt;</code></td>
+<td>从指定主机上去部署/移除该角色</td>
+<td><strong>写/高风险</strong>；角色同步/重建等场景才按文档执行，随后 <code>cps commit</code></td>
+</tr>
+<tr>
+<td><code>cps role-add --name &lt;ROLE_NAME&gt; [--templates &lt;TEMPLATE_NAME&gt; ...] [--description &lt;TEXT&gt;]</code></td>
+<td>在系统中<strong>新增一个角色定义</strong>，<code>--templates</code> 指定该角色包含哪些组件模板</td>
+<td>写/高风险；是“造角色”，不是往主机上装</td>
+</tr>
+<tr>
+<td><code>cps role-update --name &lt;ROLE_NAME&gt; ...</code></td>
+<td>更新角色定义（如角色包含的模板、描述等；老版本也见 <code>--parameter default=none --name &lt;ROLE_NAME&gt;</code> 的用法）</td>
+<td>写/高风险；低频，参数随版本差异大，务必查对应版本手册</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="role-deploy">部署/去部署角色的典型写法</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 只读确认：旧主机上原来有哪些角色</span>
+cps<span class="w"> </span>host-role-list<span class="w"> </span>&lt;OLD_HOST_ID&gt;
+cps<span class="w"> </span>role-host-list<span class="w"> </span>&lt;ROLE_NAME&gt;
+
+<span class="c1"># 去部署（从旧主机移除某个角色）—— 仅为官方指导下的典型写法</span>
+cps<span class="w"> </span>role-host-delete<span class="w"> </span>--host<span class="w"> </span>&lt;OLD_HOST_ID&gt;<span class="w"> </span>&lt;ROLE_NAME&gt;
+cps<span class="w"> </span>commit
+
+<span class="c1"># 部署到新主机（每个角色一条，逐条确认）</span>
+cps<span class="w"> </span>role-host-add<span class="w"> </span>--host<span class="w"> </span>&lt;NEW_HOST_ID&gt;<span class="w"> </span>&lt;ROLE_NAME&gt;
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p><strong>注意</strong>
+- <code>role-host-add</code> 是变更主机角色部署，可能触发组件安装、配置下发、服务重启；必须按主机替换/扩容/故障恢复的正式步骤做，不能把上面的骨架当完整SOP。
+- 官方文档在角色变更后通常要求等待“角色同步完成”，再继续下一步；同步未完成前不要叠加操作。
+- <code>role-add</code>、<code>role-update</code> 属于极少手工使用的高级命令；生产上多数角色由部署/升级流程管理。</p>
+</blockquote>
+<h2 id="sec-4-2">4.2 主机查询</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps host-list</code></td>
+<td>列出所有被 CPS 管理的主机：<code>id</code>、<code>boardtype</code>、<code>roles</code>、<code>status</code>、<code>manageip</code>、<code>omip</code> 等</td>
+<td>只读；最常用命令之一</td>
+</tr>
+<tr>
+<td><code>cps host-show &lt;HOST_ID&gt;</code></td>
+<td>查看某主机详细信息：角色、状态、网络平面/接口/IP/VLAN、存储等</td>
+<td>只读；排障常配合 <code>grep</code></td>
+</tr>
+<tr>
+<td><code>cps host-version-list --host &lt;HOST_ID&gt;</code></td>
+<td>查看该主机上各服务包的版本</td>
+<td>只读；升级/驱动适配/版本核对时用</td>
+</tr>
+<tr>
+<td><code>cps host-template-instance-list &lt;HOST_ID&gt;</code></td>
+<td>列出该主机上部署的模板实例（按主机反查运行了哪些组件实例）</td>
+<td>只读；管理虚拟机/网元迁移等文档常用</td>
+</tr>
+<tr>
+<td><code>cps host-delete --host &lt;HOST_ID&gt;</code></td>
+<td>从 CPS 中删除主机记录</td>
+<td><strong>极高风险/写</strong>；官方用于“误接入主机”清理，<strong>不是替换正常故障主机的通用命令</strong>；删除前通常需先 <code>hostcfg-host-delete</code>、<code>role-host-delete</code> 等；之后 <code>cps commit</code></td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code><span class="c1"># 找 fault 主机</span>
+cps<span class="w"> </span>host-list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>fault
+
+<span class="c1"># 查某主机 storage_data0 平面的接口、IP、网关、VLAN（常见替换场景）</span>
+cps<span class="w"> </span>host-show<span class="w"> </span>&lt;HOST_ID&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>storage_data0<span class="w"> </span>-A<span class="w"> </span><span class="m">5</span>
+
+<span class="c1"># 角色 - 主机互查</span>
+cps<span class="w"> </span>host-role-list<span class="w"> </span>&lt;HOST_ID&gt;
+cps<span class="w"> </span>role-host-list<span class="w"> </span>&lt;ROLE_NAME&gt;
+
+<span class="c1"># 查主机上都有哪些模板实例</span>
+cps<span class="w"> </span>host-template-instance-list<span class="w"> </span>&lt;HOST_ID&gt;
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<h2 id="sec-4-3">4.3 hostid 与 MAC 映射（主机掉电重启/改名后网络异常的专用修复）</h2>
+<p>场景：主机掉电重启后获取不到 IP、手工同步主机配置、hostname/MAC 绑定异常。<strong>只在官方指导确认是 hostid-MAC 映射问题时使用</strong>。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>做什么</th>
+<th>类型/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cps hostid-mac-list</code></td>
+<td>查看 hostid 与 PXE/管理网卡永久 MAC 的对应关系；可接 <code>grep</code> 过滤指定 hostid</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>cps hostid-mac-add --hostid &lt;HOST_ID&gt; --mac &lt;MAC&gt;</code></td>
+<td>新增 hostid 与 MAC 的对应关系（映射不存在时）</td>
+<td>写 + commit</td>
+</tr>
+<tr>
+<td><code>cps hostid-mac-update --hostid &lt;HOST_ID&gt; --mac &lt;MAC&gt;</code></td>
+<td>更新 hostid 对应的 MAC（映射存在但值不对时）</td>
+<td>写 + commit</td>
+</tr>
+</tbody>
+</table>
+</div><div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>hostid-mac-list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;HOST_ID&gt;
+<span class="c1"># 有记录但需要修正：</span>
+cps<span class="w"> </span>hostid-mac-update<span class="w"> </span>--hostid<span class="w"> </span>&lt;HOST_ID&gt;<span class="w"> </span>--mac<span class="w"> </span>&lt;MAC&gt;
+cps<span class="w"> </span>commit
+<span class="c1"># 无记录需要新增：</span>
+cps<span class="w"> </span>hostid-mac-add<span class="w"> </span>--hostid<span class="w"> </span>&lt;HOST_ID&gt;<span class="w"> </span>--mac<span class="w"> </span>&lt;MAC&gt;
+cps<span class="w"> </span>commit
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p>MAC 必须是现场确认过的 PXE/对应网卡永久 MAC（可先按官方排查命令查看 <code>cat /usr/bin/ports_info | python -mjson.tool</code> 等），不要凭猜测填写；写后仍要检查主机网络恢复情况。</p>
+</blockquote>
+<h2 id="sec-4-4">4.4 组件实例启停/切换/实时状态操作</h2>
+<p>核心命令：<strong><code>cps host-template-instance-operate</code></strong>（注意不是 <code>template-instance-operate</code>）。</p>
+<div class="codehilite"><pre><span></span><code>cps<span class="w"> </span>host-template-instance-operate<span class="w"> </span>--service<span class="w"> </span>&lt;SERVICE_NAME&gt;<span class="w"> </span>&lt;TEMPLATE_NAME&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>&lt;ACTION&gt;<span class="w"> </span><span class="o">[</span>--host<span class="w"> </span>&lt;HOST_ID&gt;<span class="o">]</span>
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="手册表格，可横向滚动"><table>
+<thead>
+<tr>
+<th><code>--action</code></th>
+<th>做什么</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>启动指定组件实例</td>
+<td>常用故障恢复动作；可带 <code>--host</code> 限定单主机</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>停止指定组件实例</td>
+<td>高风险，影响业务/部署；常用故障恢复动作</td>
+</tr>
+<tr>
+<td><code>swap</code></td>
+<td>主备倒换</td>
+<td>仅适用于官方明确支持主备倒换的组件（如某些 gaussdb 场景），不是所有组件都能换</td>
+</tr>
+<tr>
+<td><code>runtimequery</code></td>
+<td>查询实例实时运行状态</td>
+<td>只读性质，按官方文档用于核对实时状态</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>关于 <code>--host</code>（极易踩坑）</strong></p>
+<ul>
+<li>带 <code>--host &lt;HOST_ID&gt;</code>：只操作/查询部署在该主机上的那个组件实例。</li>
+<li><strong>不带 <code>--host</code>：默认作用于部署了该组件的所有主机</strong>，即批量操作。官方社区说明和 <code>host-template-instance-operate --action start --service kafka kafka</code> 这类写法都体现了全量范围。千万不要为了省事漏写 <code>--host</code>。</li>
+<li>在目标节点上可以用 <code>--host "$(cat /etc/uuid)"</code> 取本机 UUID，但<strong>建议先从 <code>host-list</code> 明确 UUID 再填入</strong>，避免在错误节点执行。</li>
+</ul>
+<p><strong>不要假设有 <code>restart</code> 动作</strong>：公开文档中重启组件通常用先 <code>--action stop</code>、再 <code>--action start</code> 两步实现（部分组件还要等状态变为故障/就绪再启动）。是否允许直接重启、先后顺序、等待时间按对应组件维护指南执行。</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 仅启动某主机上的 nova-compute（先确认 HOST_ID 和实例状态）</span>
+cps<span class="w"> </span>host-template-instance-operate<span class="w"> </span>--service<span class="w"> </span>nova<span class="w"> </span>nova-compute<span class="w"> </span>--action<span class="w"> </span>start<span class="w"> </span>--host<span class="w"> </span>&lt;HOST_ID&gt;
+
+<span class="c1"># 验证：等待 1 分钟左右，看 status 是否恢复 active</span>
+cps<span class="w"> </span>template-instance-list<span class="w"> </span>--service<span class="w"> </span>nova<span class="w"> </span>nova-compute
+
+<span class="c1"># 实时状态查询（只读）</span>
+cps<span class="w"> </span>host-template-instance-operate<span class="w"> </span>--action<span class="w"> </span>runtimequery<span class="w"> </span>--service<span class="w"> </span>swift<span class="w"> </span>swift-store
+
+<span class="c1"># 主备倒换示例（仅作语法参考，必须按官方排障步骤操作）</span>
+cps<span class="w"> </span>host-template-instance-operate<span class="w"> </span>--service<span class="w"> </span>gaussdb<span class="w"> </span>gaussdb<span class="w"> </span>--action<span class="w"> </span>swap
+cps<span class="w"> </span>template-instance-list<span class="w"> </span>--service<span class="w"> </span>gaussdb<span class="w"> </span>gaussdb
+</code></pre><button type="button" class="copy-code" aria-label="复制代码" title="复制代码">复制</button></div>
+
+<blockquote>
+<p>巡检/恢复前先查 <code>template-instance-list</code>，看清哪些实例本来就不健康；只重启故障实例，不要无脑全量 stop。停止后状态可能显示 <code>fault</code>，这是官方文档中等待再启动的中间状态，不等于立即失败。</p>
+</blockquote></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-03.html"><span class="pager-direction">← 上一章</span><strong>服务、组件、实例、配置（只读为主）</strong></a><a class="chapter-pager-link next" href="chapter-05.html"><span class="pager-direction">下一章 →</span><strong>hostcfg 配置组：网络组、存储规则、内核参数、资源隔离组等</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>

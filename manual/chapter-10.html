@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="十四条避坑：写操作、回显格式、字符差异、集群参数与残留状态。">
+  <title>10. 避坑清单（强烈建议先看） · HCS-CPS 手册</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){try{var t=localStorage.getItem('hcs-cps-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+  <link rel="stylesheet" href="../css/pygments.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="inner-page chapter-page-body" data-root="../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-compact" href="../index.html" aria-label="HCS CPS 命令搜索引擎首页"><span class="brand-mark"><svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="currentColor"/>
+  <path d="M17 21.5 29.5 32 17 42.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32.5 42.5H47" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+</svg></span><span class="brand-compact-name">HCS<span>·</span>CPS</span><span class="brand-compact-sub">命令搜索</span></a>
+    <form class="site-search" id="site-search" role="search" autocomplete="off">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="query" name="q" type="text" placeholder="搜索 CPS 命令、参数或场景…" aria-label="搜索 CPS 命令、参数或场景" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" aria-controls="result" aria-expanded="false" aria-autocomplete="list">
+    <kbd class="search-hint" aria-hidden="true">/</kbd>
+    <button class="search-btn" id="search_btn" type="submit">搜索</button>
+  </div>
+  <div id="result" class="search-list" role="listbox" aria-label="搜索建议" hidden></div>
+</form>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="../hot.html">全部命令</a>
+      <a class="site-nav-link is-active" href="../manual/index.html" aria-current="page">手册</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.7 8.7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+  
+<main class="page-main chapter-page" id="main-content">
+  <div class="context-bar">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 手册目录</a>
+    <span class="context-position">第 10 章 / 共 11 章</span>
+  </div>
+  <article class="markdown-body chapter-body"><h1 id="chapter-10">10. 避坑清单（强烈建议先看）</h1>
+<ol>
+<li><strong>没有 <code>openstack cps</code> 这个用法</strong>：直接在控制节点执行 <code>cps ...</code>；它不是 <code>openstack</code> 的子命令。日常云资源操作用 <code>nova</code>/<code>neutron</code>/<code>cinder</code>/<code>glance</code> 等标准客户端，底层组件部署/启停才用 <code>cps</code>。</li>
+<li><strong>鉴权选错会导致“命令能看懂但跑不了”</strong>：CPS 鉴权只适合底层 CPS 排障，想同时跑 <code>openstack</code> 和 <code>cps</code> 一般选 OpenStack 管理员环境。<code>source set_env</code> 的菜单序号各版本可能不同，按提示选。</li>
+<li><strong>写操作后别忘 <code>cps commit</code></strong>：多数 <code>update/add/del</code> 不提交不生效；提交后别立刻断言成功，要 <code>show</code> 回查并等待同步/必要时重启。</li>
+<li><strong><code>--host</code> 漏写等于扩大作用范围</strong>：<code>host-template-instance-operate</code> 不带 <code>--host</code> 通常在部署了该组件的所有主机上执行，可能全量停服。永远先查实例，再显式带目标 <code>HOST_ID</code>。</li>
+<li><strong>UUID 不要手敲/猜测</strong>：<code>--host</code>、<code>--hostid</code>、<code>runsonhost</code> 都是带连字符的 UUID；从回显复制，注意 <code>runsonhost</code> 拼写、不要拿 <code>manageip</code>/主机名/实例序号当 hostid。</li>
+<li><strong><code>role-add</code> ≠ <code>role-host-add</code></strong>：前者新增角色定义，后者把角色部署到主机；<code>role-host-delete</code> 是去部署，不是删除角色定义。角色变更要等同步完成。</li>
+<li><strong><code>host-delete</code> 不是故障主机替换命令</strong>：官方故障处理中该命令用于“误接入主机”的清理，且前面通常要清理 hostcfg 和角色。正常故障主机替换请走标准替换流程。</li>
+<li><strong>hostcfg 高风险</strong>：<code>hostcfg-host-delete</code>、<code>hostcfg-item-update</code>、<code>hostcfg-add</code> 等会影响主机网络/磁盘/内核，必须按对应版本的完整步骤做；涉及存储规则时，删/改后可能还要 UI 清理、同步、<code>df -h</code> 检查，不能只看 <code>commit</code> 成功。</li>
+<li><strong>标准配置与扩展配置分清</strong>：<code>template-params-show</code> 查不到，不一定不存在；用 <code>template-ext-params-show</code> 再确认。扩展项新增用 <code>...ext-params-add</code>，更新用 <code>...ext-params-update</code>，删除用 <code>...ext-params-del</code>（没有 <code>=VALUE</code>）。</li>
+<li><strong>带集群的网元组件要带 <code>--cluster</code></strong>：查询 vrouter、nat-gateway、vpc-endpoint、elb 等网元虚拟机配置时，通常需先用 <code>cps cluster-list</code> 找到 cluster 再查；不带可能查不到默认集群或不是你要的实例。</li>
+<li><strong>不要用 <code>swap</code> 当普通重启</strong>：<code>swap</code> 是主备倒换，仅特定主备组件支持；普通启停只有 <code>start</code>/<code>stop</code>，通常需两步并等待状态。</li>
+<li><strong>命令/参数跨版本有差异</strong>：<code>template-params-*</code> 等子命令在文档中可能因版本/OCR 出现连字符/下划线差异；先 <code>cps --help</code>/<code>cps &lt;命令&gt; --help</code>。本文列出的低频命令（<code>service-update</code>、<code>template-update</code>、<code>role-add</code>、<code>role-update</code>、<code>package-list</code>、<code>service-pkg-list</code> 等）不建议凭记忆在生产手工使用。</li>
+<li><strong>别把示例当生产脚本</strong>：<code>&lt;...&gt;</code> 占位符、<code>--copy-from</code>、<code>--hostcfg</code> 组合值、分区/卷组/网卡名都必须以现场实际查询结果为准；变更前保留只读回显作为回退依据。</li>
+<li><strong>口令与敏感配置不要外传</strong>：<code>source set_env</code>、<code>template-params-show</code> 可能涉及口令/密钥/加密值，截图和日志注意脱敏。</li>
+</ol></article>
+  <nav class="chapter-pager" aria-label="章节翻页"><a class="chapter-pager-link prev" href="chapter-09.html"><span class="pager-direction">← 上一章</span><strong>回显字段怎么读</strong></a><a class="chapter-pager-link next" href="chapter-11.html"><span class="pager-direction">下一章 →</span><strong>参考来源</strong></a></nav>
+</main>
+
+  
+<footer class="site-footer">
+  <p class="footer-favorite">收藏本站请使用 <kbd>Ctrl</kbd><span>+</span><kbd>D</kbd><span class="footer-or">或</span><kbd>⌘</kbd><span>+</span><kbd>D</kbd></p>
+  <p class="footer-meta">收录 49 条 CPS 命令 · 11 个手册章节<span class="dot-sep">·</span>完全离线可用</p>
+  <p class="footer-disclaimer">仅用于命令速查，不替代对应版本的华为正式运维文档与现场变更流程。</p>
+</footer>
+
+  <script src="../data/search-index.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</body>
+</html>
